@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Learning Fun</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6ecbf5, #ffb6c1);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .app-container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            height: 85vh;
+            max-height: 800px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .device-top {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35%;
+            height: 22px;
+            background: #333;
+            border-radius: 0 0 15px 15px;
+            z-index: 10;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0 15px;
+            background: linear-gradient(to right, #ff6b6b, #6ecbf5);
+            position: relative;
+            z-index: 5;
+        }
+        
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ffd166, #1a535c, #4ecdc4);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            color: #1a535c;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.85);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .category-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 2px solid #f0f8ff;
+        }
+        
+        .category-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            background: #e0e0e0;
+            font-weight: bold;
+            color: #1a535c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn.active {
+            background: #ff6b6b;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 15px 20px;
+            overflow: hidden;
+        }
+        
+        .learning-area {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .learning-area::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .big-letter {
+            font-size: 5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+            line-height: 1;
+            z-index: 2;
+            margin: 10px 0;
+        }
+        
+        .letter-info {
+            margin-top: 10px;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .letter-name {
+            font-size: 1.4rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .letter-word {
+            font-size: 1.3rem;
+            color: #1a535c;
+            font-weight: bold;
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .object-display {
+            font-size: 4rem;
+            height: 70px;
+            z-index: 2;
+            margin: 15px 0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        
+        .btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn:active {
+            transform: scale(0.92);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active::after {
+            opacity: 1;
+        }
+        
+        .btn-play {
+            background: linear-gradient(to bottom, #ff6b6b, #e55c5c);
+            width: 75px;
+            height: 75px;
+            font-size: 2rem;
+        }
+        
+        .btn-prev {
+            background: linear-gradient(to bottom, #ffd166, #e5b95c);
+        }
+        
+        .btn-next {
+            background: linear-gradient(to bottom, #1a535c, #124046);
+        }
+        
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 12px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 10px 0 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-title {
+            text-align: center;
+            font-size: 1rem;
+            color: #1a535c;
+            margin-bottom: 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .progress-bar {
+            height: 18px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #4ecdc4, #1a535c);
+            border-radius: 10px;
+            width: 15%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+        
+        .progress::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        
+        .alphabet-section {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(240, 248, 255, 0.8);
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .alphabet-container {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            padding: 5px;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            position: relative;
+        }
+        
+        .letter-card {
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a535c;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+        }
+        
+        .letter-card:active {
+            transform: scale(0.95);
+        }
+        
+        .letter-card.active {
+            background: linear-gradient(to bottom, #ff6b6b, #e55c5c);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(255,107,107,0.4);
+        }
+        
+        .letter-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.3) 100%);
+            pointer-events: none;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 8px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .scroll-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scroll-dot::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .scroll-dot.active {
+            background-color: #ff6b6b;
+            transform: scale(1.3);
+        }
+        
+        .scroll-dot.active::after {
+            opacity: 1;
+        }
+        
+        footer {
+            text-align: center;
+            color: #1a535c;
+            font-size: 0.85rem;
+            padding: 12px;
+            font-weight: bold;
+            background: rgba(240, 248, 255, 0.8);
+            border-top: 2px solid rgba(0,0,0,0.05);
+        }
+        
+        /* Animations */
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .animate-letter {
+            animation: bounceIn 0.5s ease;
+        }
+        
+        @keyframes jump {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .jumping {
+            animation: jump 0.8s ease;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .sound-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            animation: pulse 1.5s infinite;
+            z-index: 10;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 500px) {
+            .app-container {
+                height: 90vh;
+                max-height: 700px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .big-letter {
+                font-size: 4rem;
+            }
+            
+            .letter-word {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .btn-play {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .letter-card {
+                font-size: 1.8rem;
+            }
+            
+            .alphabet-grid {
+                gap: 12px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .app-container {
+                height: 95vh;
+                max-height: 650px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .big-letter {
+                font-size: 3.5rem;
+            }
+            
+            .letter-card {
+                font-size: 1.6rem;
+            }
+            
+            .controls {
+                gap: 15px;
+            }
+            
+            .category-btn {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .app-container {
+                max-height: 600px;
+            }
+            
+            .learning-area {
+                padding: 15px;
+            }
+            
+            .big-letter {
+                font-size: 3.5rem;
+            }
+            
+            .object-display {
+                font-size: 3rem;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="device-top"></div>
+        <header>
+            <h1>ABC Learning Fun</h1>
+            <div class="subtitle">Tap letters to learn the alphabet!</div>
+        </header>
+        
+        <div class="category-selector">
+            <button class="category-btn active" data-category="animals">
+                <i class="fas fa-paw"></i> Animals
+            </button>
+            <button class="category-btn" data-category="fruits">
+                <i class="fas fa-apple-alt"></i> Fruits
+            </button>
+            <button class="category-btn" data-category="tools">
+                <i class="fas fa-tools"></i> Tools
+            </button>
+        </div>
+        
+        <div class="main-content">
+            <div class="learning-area">
+                <div class="big-letter animate-letter">A</div>
+                <div class="letter-info">
+                    <div class="letter-name">A</div>
+                    <div class="letter-word">Alligator</div>
+                </div>
+                <div class="object-display">
+                    <div class="jumping">🐊</div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-prev" id="prevBtn" aria-label="Previous letter">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="btn btn-play" id="playBtn" aria-label="Play sound">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="btn btn-next" id="nextBtn" aria-label="Next letter">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-title">
+                    <span>Learning Progress</span>
+                    <span id="progressText">15%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+            </div>
+            
+            <div class="alphabet-section">
+                <div class="section-title">Alphabet Letters</div>
+                <div class="alphabet-container">
+                    <div class="alphabet-grid" id="alphabetGrid">
+                        <!-- Letters will be generated by JavaScript -->
+                    </div>
+                    <div class="scroll-indicator" id="scrollIndicator">
+                        <!-- Scroll dots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            Made with ❤️ for kids | Tap any letter to learn!
+        </footer>
+        
+        <div class="sound-indicator">
+            <i class="fas fa-volume-up"></i>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Alphabet data with three categories: animals, fruits, and tools
+            const alphabetData = {
+                animals: [
+                    { letter: 'A', word: 'Alligator', emoji: '🐊' },
+                    { letter: 'B', word: 'Bear', emoji: '🐻' },
+                    { letter: 'C', word: 'Cat', emoji: '🐱' },
+                    { letter: 'D', word: 'Dog', emoji: '🐶' },
+                    { letter: 'E', word: 'Elephant', emoji: '🐘' },
+                    { letter: 'F', word: 'Fox', emoji: '🦊' },
+                    { letter: 'G', word: 'Giraffe', emoji: '🦒' },
+                    { letter: 'H', word: 'Horse', emoji: '🐴' },
+                    { letter: 'I', word: 'Iguana', emoji: '🦎' },
+                    { letter: 'J', word: 'Jellyfish', emoji: '🎐' },
+                    { letter: 'K', word: 'Koala', emoji: '🐨' },
+                    { letter: 'L', word: 'Lion', emoji: '🦁' },
+                    { letter: 'M', word: 'Monkey', emoji: '🐵' },
+                    { letter: 'N', word: 'Narwhal', emoji: '🦄' },
+                    { letter: 'O', word: 'Owl', emoji: '🦉' },
+                    { letter: 'P', word: 'Penguin', emoji: '🐧' },
+                    { letter: 'Q', word: 'Quail', emoji: '🐦' },
+                    { letter: 'R', word: 'Rabbit', emoji: '🐇' },
+                    { letter: 'S', word: 'Snake', emoji: '🐍' },
+                    { letter: 'T', word: 'Tiger', emoji: '🐯' },
+                    { letter: 'U', word: 'Uakari', emoji: '🐵' },
+                    { letter: 'V', word: 'Vulture', emoji: '🦅' },
+                    { letter: 'W', word: 'Whale', emoji: '🐋' },
+                    { letter: 'X', word: 'X-ray fish', emoji: '🐟' },
+                    { letter: 'Y', word: 'Yak', emoji: '🐂' },
+                    { letter: 'Z', word: 'Zebra', emoji: '🦓' }
+                ],
+                fruits: [
+                    { letter: 'A', word: 'Apple', emoji: '🍎' },
+                    { letter: 'B', word: 'Banana', emoji: '🍌' },
+                    { letter: 'C', word: 'Cherry', emoji: '🍒' },
+                    { letter: 'D', word: 'Durian', emoji: '🍈' },
+                    { letter: 'E', word: 'Elderberry', emoji: '🍇' },
+                    { letter: 'F', word: 'Fig', emoji: '🍈' },
+                    { letter: 'G', word: 'Grape', emoji: '🍇' },
+                    { letter: 'H', word: 'Honeydew', emoji: '🍈' },
+                    { letter: 'I', word: 'Indian fig', emoji: '🌵' },
+                    { letter: 'J', word: 'Jackfruit', emoji: '🍈' },
+                    { letter: 'K', word: 'Kiwi', emoji: '🥝' },
+                    { letter: 'L', word: 'Lemon', emoji: '🍋' },
+                    { letter: 'M', word: 'Mango', emoji: '🥭' },
+                    { letter: 'N', word: 'Nectarine', emoji: '🍑' },
+                    { letter: 'O', word: 'Orange', emoji: '🍊' },
+                    { letter: 'P', word: 'Pear', emoji: '🍐' },
+                    { letter: 'Q', word: 'Quince', emoji: '🍈' },
+                    { letter: 'R', word: 'Raspberry', emoji: '🍇' },
+                    { letter: 'S', word: 'Strawberry', emoji: '🍓' },
+                    { letter: 'T', word: 'Tangerine', emoji: '🍊' },
+                    { letter: 'U', word: 'Ugli fruit', emoji: '🍊' },
+                    { letter: 'V', word: 'Vanilla', emoji: '🌱' },
+                    { letter: 'W', word: 'Watermelon', emoji: '🍉' },
+                    { letter: 'X', word: 'Xigua', emoji: '🍉' },
+                    { letter: 'Y', word: 'Yuzu', emoji: '🍋' },
+                    { letter: 'Z', word: 'Zucchini', emoji: '🥒' }
+                ],
+                tools: [
+                    { letter: 'A', word: 'Axe', emoji: '🪓' },
+                    { letter: 'B', word: 'Brush', emoji: '🖌️' },
+                    { letter: 'C', word: 'Chisel', emoji: '🔨' },
+                    { letter: 'D', word: 'Drill', emoji: '🪛' },
+                    { letter: 'E', word: 'Easel', emoji: '🎨' },
+                    { letter: 'F', word: 'Fork', emoji: '🍴' },
+                    { letter: 'G', word: 'Glue Gun', emoji: '🔫' },
+                    { letter: 'H', word: 'Hammer', emoji: '🔨' },
+                    { letter: 'I', word: 'Iron', emoji: '♨️' },
+                    { letter: 'J', word: 'Jack', emoji: '🔧' },
+                    { letter: 'K', word: 'Knife', emoji: '🔪' },
+                    { letter: 'L', word: 'Ladder', emoji: '🪜' },
+                    { letter: 'M', word: 'Mallet', emoji: '🔨' },
+                    { letter: 'N', word: 'Nail Gun', emoji: '🔫' },
+                    { letter: 'O', word: 'Oven', emoji: '🍳' },
+                    { letter: 'P', word: 'Pliers', emoji: '🔧' },
+                    { letter: 'Q', word: 'Quick Clamp', emoji: '🔒' },
+                    { letter: 'R', word: 'Rake', emoji: '🧹' },
+                    { letter: 'S', word: 'Saw', emoji: '🪚' },
+                    { letter: 'T', word: 'Trowel', emoji: '🪣' },
+                    { letter: 'U', word: 'Utility Knife', emoji: '🔪' },
+                    { letter: 'V', word: 'Vacuum', emoji: '🧹' },
+                    { letter: 'W', word: 'Wrench', emoji: '🔧' },
+                    { letter: 'X', word: 'X-Acto Knife', emoji: '🔪' },
+                    { letter: 'Y', word: 'Yardstick', emoji: '📏' },
+                    { letter: 'Z', word: 'Zester', emoji: '🍋' }
+                ]
+            };
+            
+            // DOM elements
+            const bigLetterEl = document.querySelector('.big-letter');
+            const letterNameEl = document.querySelector('.letter-name');
+            const letterWordEl = document.querySelector('.letter-word');
+            const objectDisplayEl = document.querySelector('.object-display');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const playBtn = document.getElementById('playBtn');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const alphabetGrid = document.getElementById('alphabetGrid');
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            
+            let currentIndex = 0;
+            let currentCategory = 'animals';
+            const learnedLetters = new Set();
+            
+            // Initialize the app
+            function initApp() {
+                initAlphabetGrid();
+                initScrollIndicator();
+                updateDisplay();
+                updateProgress();
+                
+                // Add scroll event listener
+                alphabetGrid.addEventListener('scroll', updateScrollIndicator);
+                
+                // Set up category buttons
+                categoryBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Update UI
+                        categoryBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Set new category
+                        currentCategory = this.dataset.category;
+                        currentIndex = 0;
+                        learnedLetters.clear();
+                        
+                        // Reinitialize grid and display
+                        initAlphabetGrid();
+                        initScrollIndicator();
+                        updateDisplay();
+                        updateProgress();
+                        
+                        // Play sound
+                        setTimeout(playLetterSound, 500);
+                    });
+                });
+            }
+            
+            // Initialize the alphabet grid
+            function initAlphabetGrid() {
+                alphabetGrid.innerHTML = '';
+                
+                const currentData = alphabetData[currentCategory];
+                
+                currentData.forEach((item, index) => {
+                    const letterCard = document.createElement('div');
+                    letterCard.className = 'letter-card';
+                    if (index === currentIndex) letterCard.classList.add('active');
+                    letterCard.textContent = item.letter;
+                    letterCard.dataset.index = index;
+                    letterCard.setAttribute('role', 'button');
+                    letterCard.setAttribute('aria-label', `Learn ${item.letter} for ${item.word}`);
+                    
+                    letterCard.addEventListener('click', () => {
+                        selectLetter(index);
+                    });
+                    
+                    alphabetGrid.appendChild(letterCard);
+                });
+            }
+            
+            // Initialize scroll indicator
+            function initScrollIndicator() {
+                const currentData = alphabetData[currentCategory];
+                const numRows = Math.ceil(currentData.length / 4);
+                
+                scrollIndicator.innerHTML = '';
+                
+                if (numRows > 1) {
+                    for (let i = 0; i < numRows; i++) {
+                        const dot = document.createElement('div');
+                        dot.className = 'scroll-dot';
+                        if (i === 0) dot.classList.add('active');
+                        dot.dataset.row = i;
+                        
+                        dot.addEventListener('click', () => {
+                            scrollToRow(i);
+                        });
+                        
+                        scrollIndicator.appendChild(dot);
+                    }
+                }
+            }
+            
+            // Scroll to a specific row
+            function scrollToRow(rowIndex) {
+                const gridChildren = alphabetGrid.children;
+                const firstChildInRow = gridChildren[rowIndex * 4];
+                
+                if (firstChildInRow) {
+                    firstChildInRow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                
+                updateActiveScrollDot(rowIndex);
+            }
+            
+            // Update active scroll dot
+            function updateActiveScrollDot(activeIndex) {
+                const dots = document.querySelectorAll('.scroll-dot');
+                dots.forEach((dot, index) => {
+                    if (index === activeIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Update scroll indicator based on scroll position
+            function updateScrollIndicator() {
+                const dots = document.querySelectorAll('.scroll-dot');
+                if (dots.length === 0) return;
+                
+                const scrollTop = alphabetGrid.scrollTop;
+                const scrollHeight = alphabetGrid.scrollHeight - alphabetGrid.clientHeight;
+                
+                if (scrollHeight <= 0) return;
+                
+                const scrollFraction = scrollTop / scrollHeight;
+                const activeIndex = Math.round(scrollFraction * (dots.length - 1));
+                
+                updateActiveScrollDot(activeIndex);
+            }
+            
+            // Select a letter
+            function selectLetter(index) {
+                currentIndex = index;
+                updateDisplay();
+                
+                // Add to learned letters
+                learnedLetters.add(alphabetData[currentCategory][currentIndex].letter);
+                updateProgress();
+                
+                // Play sound automatically
+                setTimeout(playLetterSound, 300);
+                
+                // Scroll to the selected letter
+                scrollToLetter(index);
+            }
+            
+            // Scroll to selected letter
+            function scrollToLetter(index) {
+                const letterCard = alphabetGrid.children[index];
+                if (letterCard) {
+                    letterCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    const rowIndex = Math.floor(index / 4);
+                    updateActiveScrollDot(rowIndex);
+                }
+            }
+            
+            // Update display with current letter
+            function updateDisplay() {
+                const current = alphabetData[currentCategory][currentIndex];
+                
+                // Add animation class
+                bigLetterEl.classList.remove('animate-letter');
+                void bigLetterEl.offsetWidth; // Trigger reflow
+                bigLetterEl.classList.add('animate-letter');
+                
+                bigLetterEl.textContent = current.letter;
+                letterNameEl.textContent = current.letter;
+                letterWordEl.textContent = current.word;
+                
+                // Update object with animation
+                objectDisplayEl.innerHTML = `<div class="jumping">${current.emoji}</div>`;
+                
+                // Update active card
+                document.querySelectorAll('.letter-card').forEach((card, i) => {
+                    if (i === currentIndex) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Update progress bar
+            function updateProgress() {
+                const progress = (learnedLetters.size / alphabetData[currentCategory].length) * 100;
+                progressBar.style.width = `${progress}%`;
+                progressText.textContent = `${Math.round(progress)}%`;
+            }
+            
+            // Play sound for current letter
+            function playLetterSound() {
+                const current = alphabetData[currentCategory][currentIndex];
+                
+                try {
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(
+                            `${current.letter} is for ${current.word}`
+                        );
+                        utterance.rate = 0.9; // Slightly slower for kids
+                        utterance.pitch = 1.2; // Higher pitch for kid-friendly voice
+                        utterance.volume = 1.0;
+                        
+                        // Find a female voice if available
+                        const voices = speechSynthesis.getVoices();
+                        const femaleVoice = voices.find(voice => 
+                            voice.name.includes('Female') || 
+                            voice.name.includes('Woman') || 
+                            voice.name.includes('Samantha') ||
+                            voice.lang.includes('en')
+                        );
+                        
+                        if (femaleVoice) {
+                            utterance.voice = femaleVoice;
+                        }
+                        
+                        // Cancel any ongoing speech
+                        speechSynthesis.cancel();
+                        
+                        // Play the sound
+                        speechSynthesis.speak(utterance);
+                        
+                        // Visual feedback
+                        const soundIcon = document.querySelector('.sound-indicator');
+                        soundIcon.style.color = '#ff6b6b';
+                        setTimeout(() => {
+                            soundIcon.style.color = '#4ecdc4';
+                        }, 500);
+                    } else {
+                        console.log("Your browser doesn't support speech synthesis");
+                    }
+                } catch (e) {
+                    console.error("Speech synthesis error:", e);
+                }
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', () => {
+                const currentData = alphabetData[currentCategory];
+                currentIndex = (currentIndex - 1 + currentData.length) % currentData.length;
+                updateDisplay();
+                playLetterSound();
+                scrollToLetter(currentIndex);
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                const currentData = alphabetData[currentCategory];
+                currentIndex = (currentIndex + 1) % currentData.length;
+                updateDisplay();
+                playLetterSound();
+                scrollToLetter(currentIndex);
+            });
+            
+            playBtn.addEventListener('click', playLetterSound);
+            
+            // Swipe functionality for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            document.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            document.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const diff = touchStartX - touchEndX;
+                const currentData = alphabetData[currentCategory];
+                
+                if (Math.abs(diff) < 30) return;
+                
+                if (diff > 0) {
+                    currentIndex = (currentIndex + 1) % currentData.length;
+                } else {
+                    currentIndex = (currentIndex - 1 + currentData.length) % currentData.length;
+                }
+                
+                updateDisplay();
+                playLetterSound();
+                scrollToLetter(currentIndex);
+            }
+            
+            // Initialize the app
+            initApp();
+        });
+    </script>
+</body>
+</html>
